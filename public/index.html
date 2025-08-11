@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>لعبة المافيا</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="auth">
+    <h1>🎭 لعبة المافيا</h1>
+    <div class="card">
+      <h2>إنشاء غرفة</h2>
+      <input id="create-name" placeholder="اسمك" />
+      <button id="btn-create">إنشاء</button>
+    </div>
+    <div class="card">
+      <h2>الانضمام لغرفة</h2>
+      <input id="join-code" placeholder="رمز الغرفة (مثال: ABC123)" />
+      <input id="join-name" placeholder="اسمك" />
+      <button id="btn-join">انضمام</button>
+    </div>
+    <p class="hint">ملاحظة: الليلة 1 = تعريف الدور فقط (ما كاينش تحركات). المضيف كيبدّل للنهار.</p>
+  </div>
+
+  <div id="game" style="display:none;">
+    <div id="topbar">
+      <div><strong>الرمز:</strong> <span id="game-code"></span></div>
+      <div><strong>المرحلة:</strong> <span id="phase"></span> | <strong>اليوم:</strong> <span id="day"></span></div>
+      <div id="host-controls" style="display:none;">
+        <button id="btn-start">بدء اللعبة</button>
+      </div>
+    </div>
+
+    <div id="narrator" class="narrator">...</div>
+
+    <div class="players">
+      <div class="col" id="col-left"></div>
+      <div class="col" id="col-right"></div>
+    </div>
+
+    <div id="actions" class="actions"></div>
+
+    <div id="private" class="private"></div>
+  </div>
+
+  <script> const API_BASE = '../api/index.php'; </script>
+  <script src="app.js"></script>
+</body>
+</html>
